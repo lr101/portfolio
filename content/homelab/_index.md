@@ -1,5 +1,5 @@
 ---
 title: Homelab
-description: A guide to the machines, network and day-to-day operations of my homelab.
+description: How to open the family apps and recover a file.
 ---
-My photos, files and home automation run on two laptops in a basement. Start with the machines, then follow a request from the public server to the laptop that answers it.
+The homelab is a group of computers that run our family apps. You can use them from home or while travelling.

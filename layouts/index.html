@@ -2,8 +2,8 @@
 {{ partial "landscape.html" . }}
 <section class="hero" id="lab">
 <div><h2>Inside my homelab</h2>
-<p>Two repurposed laptops in my parents’ basement run everything from my photo library to a job search engine. A WireGuard tunnel connects them to a small public server.</p>
-<a class="button" href="{{ "homelab/" | relURL }}">Explore the homelab <span>↗</span></a></div>
+<p>Two laptops in my parents’ basement store our photos and files. Here’s how to open the apps, find a missing file and see what runs where.</p>
+<a class="button" href="{{ "homelab/" | relURL }}">Open the family guide <span>↗</span></a></div>
 <a href="{{ "posts/1-homelab-networking/" | relURL }}"><img src="{{ "lab.svg" | relURL }}" width="560" height="440" alt="Follow the network from the IONOS VPS over WireGuard to the basement laptops and Synology storage"></a>
 </section>
 {{ range slice "projects" "posts" }}{{ with site.GetPage . }}

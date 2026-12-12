@@ -21,11 +21,11 @@
       <h2><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></h2>
       {{ partial "rows.html" .RegularPages }}
     {{ end }}{{ end }}
-  {{ else if in (slice "homelab" "cybersecurity") .Section }}
+  {{ else if eq .Section "insights" }}
+    {{ partial "usage.html" . }}
+  {{ else if eq .Section "homelab" }}
     {{ partial "rows.html" (where site.RegularPages "Params.topic" .Section).ByWeight }}
-    {{ if eq .Section "homelab" }}
       <p><a class="source" href="https://github.com/lr101/homelab#applications">View the current service inventory ↗</a></p>
-    {{ end }}
   {{ else }}
     {{ partial "rows.html" .RegularPages }}
   {{ end }}

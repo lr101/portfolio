@@ -1,5 +1,5 @@
 ---
-topic: cybersecurity
+topic: more
 title: CrowdSec and Traefik
 description: Connect proxy logs to CrowdSec in Docker.
 featured: true

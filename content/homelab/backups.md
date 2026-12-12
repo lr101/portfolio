@@ -1,21 +1,21 @@
 ---
-title: Backups and recovery
-description: How the laptops share backup code and restore data from Synology.
+title: Recover a file
+description: How backups work and what to do if a file goes missing.
 topic: homelab
-weight: 4
+weight: 3
 ---
-A fresh checkout can recreate the Immich containers. It can’t bring back a single photograph. The distinction between configuration and data shapes how I back up the lab.
+## If you deleted a file
 
-## One job, different plans
+1. Open [Nextcloud](https://nextcloud.lr-projects.de/) and select **Files**.
+2. Open **Deleted files**.
+3. Find the file and select **Restore**.
 
-ThinkPad and Medion use the same Autorestic container. Each host supplies its own plan in `.autorestic.yml`. A location selects the files to capture and a backend specifies where the snapshots go. This lets me change the list of directories on one laptop without maintaining another copy of the backup service.
+If you can’t find it, tell Lukas the file name, its folder and when you last saw it. He can look for an older copy. You don’t need to restart anything.
 
-## Getting snapshots off the laptop
+## What gets saved?
 
-Synology provides a separate storage destination over SFTP. The backup container mounts SSH credentials read-only. The first connection establishes the NAS host key. Later runs use that recorded identity. Autorestic sends backup metrics to InfluxDB, so I can check the history separately from the service uptime checks.
+The two laptops automatically copy selected app data to local storage and to a separate device called Synology. Each backup captures the data as it was at that time.
 
-## Recovering a directory
+The laptops keep several recent copies and a smaller selection of older ones. A file that existed only on your phone or computer won’t be in these backups.
 
-First I look through snapshot metadata for the correct host, path and time. I restore into a separate directory and check the files and their ownership before replacing anything. For an application with a database, the database and application files need to describe the same point in time.
-
-[Backup plans and restore commands](https://github.com/lr101/homelab/tree/main/shared/backup) · [Synology setup](https://github.com/lr101/homelab/blob/main/shared/backup/SETUP_SYNOLOGY.md)
+[Technical backup instructions for Lukas](https://github.com/lr101/homelab/tree/main/shared/backup)

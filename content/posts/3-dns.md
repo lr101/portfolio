@@ -1,5 +1,5 @@
 ---
-topic: homelab
+topic: more
 title: Docker DNS
 description: Using a containerised Pi-hole as a local resolver.
 featured: true

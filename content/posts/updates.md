@@ -1,7 +1,7 @@
 ---
 title: When to install updates
 description: A four-day waiting period for ordinary Debian and Fedora packages.
-topic: cybersecurity
+topic: more
 weight: 3
 ---
 A routine update and a security fix have different costs if I wait. The lab’s update script treats them separately.

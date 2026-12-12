@@ -1,5 +1,5 @@
 ---
-topic: homelab
+topic: more
 title: Homelab networking
 description: Follow a file request from the internet to Medion.
 featured: true
