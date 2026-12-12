@@ -1,0 +1,3 @@
+{{- range (where site.RegularPages "Params.ip" "ne" nil).ByWeight -}}
+| [{{ .Params.machine }}]({{ .RelPermalink }}) | `{{ .Params.ip }}` | {{ .Params.job }} |
+{{ end -}}

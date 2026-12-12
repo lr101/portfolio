@@ -2,9 +2,9 @@
 {{ partial "landscape.html" . }}
 <section class="hero" id="lab">
 <div><h2>Inside my homelab</h2>
-<p>Two laptops in my parents’ basement store our photos and files. Here’s how to open the apps, find a missing file and see what runs where.</p>
-<a class="button" href="{{ "homelab/" | relURL }}">Open the family guide <span>↗</span></a></div>
-<a href="{{ "posts/1-homelab-networking/" | relURL }}"><img src="{{ "lab.svg" | relURL }}" width="560" height="440" alt="Follow the network from the IONOS VPS over WireGuard to the basement laptops and Synology storage"></a>
+<p>What happens when I open a file from a laptop in my parents’ basement? Follow the request, deploy a dashboard or restore a backup.</p>
+<a class="button" href="{{ "homelab/" | relURL }}">Read the lab notes <span>↗</span></a></div>
+{{ partial "route.html" . }}
 </section>
 {{ range slice "projects" "posts" }}{{ with site.GetPage . }}
 <section class="collection"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>

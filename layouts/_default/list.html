@@ -24,8 +24,7 @@
   {{ else if eq .Section "insights" }}
     {{ partial "usage.html" . }}
   {{ else if eq .Section "homelab" }}
-    {{ partial "rows.html" (where site.RegularPages "Params.topic" .Section).ByWeight }}
-      <p><a class="source" href="https://github.com/lr101/homelab#applications">View the current service inventory ↗</a></p>
+    {{ partial "lab.html" . }}
   {{ else }}
     {{ partial "rows.html" .RegularPages }}
   {{ end }}

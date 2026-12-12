@@ -6,11 +6,12 @@
 <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}Lukas Reim — LR Projects</title>
 <meta name="description" content="{{ .Description | default "Lukas Reim’s homelab, software projects and notes on running services from home." }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="stylesheet" href="{{ "style.css" | relURL }}">
+<link rel="stylesheet" href="{{ (resources.Get "style.css" | fingerprint).RelPermalink }}">
 </head>
 <body{{ if .IsHome }} class="home"{{ end }}>
+<a href="#main" class="skip">Skip to content</a>
 <header><a class="brand" href="{{ .Site.Home.RelPermalink }}"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M1 10 18 1l17 9-17 9zM1 15l17 9 17-9v6l-17 9L1 21zM1 26l17 9 17-9v-3l-17 9-17-9z"/></svg>{{ if .IsHome }}LR{{ else }}Lukas Reim{{ end }}</a>
 <nav aria-label="Sections">{{ range slice "homelab" "photography" "insights" "more" "about" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}" {{ if or (eq $.Section .Section) (eq $.Params.topic .Section) }}aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}</nav></header>
-<main>{{ block "main" . }}{{ end }}</main>
+<main id="main">{{ block "main" . }}{{ end }}</main>
 <footer><span>© Lukas Reim</span><a href="mailto:info@lr-projects.de">Email</a><a href="https://github.com/lr101">GitHub ↗</a><a href="https://github.com/lr101/portfolio">Site source ↗</a></footer>
 </body></html>

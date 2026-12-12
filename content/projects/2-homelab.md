@@ -1,17 +1,22 @@
 ---
+title: Five machines, five jobs
+description: The private address book and the trade-offs behind each host.
 topic: homelab
-title: Meet the machines
-description: Find out which computer runs each app.
-weight: 2
+series: Machines
+weight: 1
 ---
-Two laptops in the basement run most of our apps. You can close your own laptop without turning off these services.
+I split the lab by what can fail together. A long build on Dell shouldn’t interrupt Home Assistant. Losing a laptop shouldn’t take its backup with it.
 
-- **Medion** stores photos in Immich and files in Nextcloud. It also plays films through Jellyfin.
-- **ThinkPad** runs Home Assistant and records temperature readings.
-- **Synology** stores [backup copies](../../homelab/backups/) on a separate device.
-- **IONOS** is a rented server. It connects you to the computers at home over an encrypted connection called WireGuard.
-- **Dell** runs the tools Lukas uses to write software.
+## Private address book
 
-![The IONOS server connects to the basement laptops and Synology over WireGuard.](../../lab.svg)
+Connect to [WireGuard](../../homelab/access/) first. These are private addresses from lab DNS. Use the linked service names for HTTPS. Traefik uses the name to select a route.
 
-[How a file reaches your phone](../../posts/1-homelab-networking/)
+| Machine | WireGuard IP | Primary job |
+| --- | --- | --- |
+{{% machines %}}
+
+## Why two laptops?
+
+The ThinkPad runs the dashboard, home automation and sensors. Medion runs the larger storage and search workloads. The split helps when I restart one host, but both still rely on the same home connection.
+
+[Browse the service inventory](https://github.com/lr101/homelab#applications) for the full list of stacks, update policies and backup coverage.

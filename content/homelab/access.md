@@ -1,27 +1,37 @@
 ---
-title: Open an app
-description: Sign in to Nextcloud or connect to a private app.
+title: Connecting a device to the lab
+description: Set up a WireGuard peer and check the tunnel, DNS and sign-in separately.
 topic: homelab
+series: Build
 weight: 1
 ---
-## Open your files
+I use [Nextcloud](https://nextcloud.lr-projects.de/) from any browser. For the private dashboards, I connect to WireGuard first. A working tunnel gets me to the machine. I still need an account for the app.
 
-1. Open [Nextcloud](https://nextcloud.lr-projects.de/) in your browser.
-2. Follow the sign-in instructions. If your device asks for a passkey, use your usual screen lock.
-3. Select **Files**.
+## Add a device
 
-You don’t need WireGuard for this link.
+On a new Linux VPS, the [WireGuard helper](https://github.com/lr101/homelab/blob/main/scripts/wireguard-cli.sh) offers a fresh server install under option 3. It enables forwarding and defaults to UDP port 51820. Allow that port at the provider firewall and use the VPS’s public endpoint for clients.
 
-## Open a private app
+On the existing IONOS server, I run this from the repository root with administrator access.
 
-WireGuard connects your phone or computer to our private network.
+```sh
+sudo bash scripts/wireguard-cli.sh
+```
 
-1. Open **WireGuard**.
-2. Turn on the connection that Lukas set up for you.
-3. Open the app or its saved bookmark.
+1. Choose **1** to create a client on the existing interface. Check the proposed address against the peer list. Give each device its own profile.
+2. Use the lab resolver, `10.217.236.1`, for private names. Check that the client routes `10.217.236.0/24` through the tunnel.
+3. Import the profile into WireGuard on the device. Keep the file and QR code private. Both contain the client key.
+4. Apply the server change with console access available. Restarting the interface can disconnect the session you’re using.
 
-If you don’t see a connection, ask Lukas to set up your device.
+## Test one layer at a time
 
-## If an app won’t open
+Activate the tunnel and open [Glance](https://home.thinkpad.lr-projects.de/). On Linux, check the following after sending traffic.
 
-Check that another website loads. If it does, tell Lukas which app failed and what the error said. Don’t send a password or sign-in code.
+```sh
+sudo wg show
+getent ahostsv4 home.thinkpad.lr-projects.de
+curl -I https://home.thinkpad.lr-projects.de/
+```
+
+A recent handshake confirms the peers exchanged traffic. The name should resolve to the ThinkPad at `10.217.236.3`. An HTTP response means the web route answered. A redirect to a sign-in page can be expected for protected services.
+
+If DNS fails after a reboot, [check the host and Docker separately](../operations/).

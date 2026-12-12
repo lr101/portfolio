@@ -1,6 +1,7 @@
 ---
-topic: more
-title: Homelab networking
+topic: homelab
+series: Build
+title: From my phone to a file in the basement
 description: Follow a file request from the internet to Medion.
 featured: true
 weight: 2

@@ -1,4 +1,21 @@
 {{ define "main" }}
-<article>{{ with site.GetPage (.Params.topic | default .Section) }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
-<h1>{{ .Title }}</h1>{{ .Content }}</article>
+<article>
+  {{ with site.GetPage (.Params.topic | default .Section) }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+  {{ with .Params.series }}<span class="byline"> / {{ . }} · {{ $.ReadingTime }} min read</span>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.ip }}
+    <dl class="specs">
+      <dt>WireGuard IP</dt><dd><code>{{ . }}</code></dd>
+      <dt>Access</dt><dd><a href="https://{{ $.Params.host }}/">{{ $.Params.host }}</a></dd>
+      <dt>System</dt><dd>{{ $.Params.system }}</dd>
+    </dl>
+  {{ end }}
+  {{ .Content }}
+  {{ if eq .Params.topic "homelab" }}
+    <div class="related"><h2>More from the lab</h2>
+    {{ range where (where site.RegularPages "Params.series" .Params.series) "Permalink" "ne" .Permalink }}
+      <a href="{{ .RelPermalink }}">{{ .Title }} ↗</a>
+    {{ end }}</div>
+  {{ end }}
+</article>
 {{ end }}
