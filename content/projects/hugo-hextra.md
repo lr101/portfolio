@@ -1,8 +1,8 @@
 ---
-topic: more
+aliases: ["/posts/4-portfolio-hextra/"]
+weight: 5
 title: Hugo and Hextra
 description: Archived development notes for the Hextra theme.
-weight: 4
 date: '2025-12-13T13:04:22+01:00'
 draft: false
 ---

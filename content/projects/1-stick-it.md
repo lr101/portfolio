@@ -1,5 +1,4 @@
 ---
-topic: more
 title: Stick-It
 description: A shared map of stickers and street art, built with Flutter.
 featured: true

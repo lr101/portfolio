@@ -1,9 +1,10 @@
 ---
-topic: more
+aliases: ["/posts/2-crowsec/"]
+weight: 4
+topic: homelab
+series: Operate
 title: CrowdSec and Traefik
 description: Connect proxy logs to CrowdSec in Docker.
-featured: true
-weight: 2
 date: '2025-12-13T13:05:22+01:00'
 draft: false
 ---

@@ -1,5 +1,4 @@
 ---
-topic: more
 title: Temppi
 description: Temperature readings from my first Raspberry Pi project.
 featured: true

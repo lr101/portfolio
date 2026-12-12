@@ -16,11 +16,6 @@
         {{ end }}
       </div>
     {{ end }}
-  {{ else if eq .Section "more" }}
-    {{ range slice "projects" "posts" }}{{ with site.GetPage . }}
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></h2>
-      {{ partial "rows.html" .RegularPages }}
-    {{ end }}{{ end }}
   {{ else if eq .Section "insights" }}
     {{ partial "usage.html" . }}
   {{ else if eq .Section "homelab" }}

@@ -1,10 +1,10 @@
 ---
+aliases: ["/homelab/routing/"]
+weight: 2
 topic: homelab
 series: Build
 title: Network routing
 description: Follow a file request from the internet to Medion.
-featured: true
-weight: 2
 ---
 When I open Nextcloud away from home, my phone needs to reach a laptop in a basement. The laptop has no public address of its own. Here’s the path a request takes.
 
@@ -22,4 +22,4 @@ A device already connected to WireGuard can reach private addresses directly. Fo
 
 If a service works over the VPN but fails through its public name, I check public DNS and the route on IONOS first. If both paths fail, I check the destination host and the container.
 
-[Explore the other machines](../../projects/2-homelab/) or [read the proxy configuration](https://github.com/lr101/homelab/tree/main/ionos/traefik).
+[Explore the other machines](../../homelab/inventory/) or [read the proxy configuration](https://github.com/lr101/homelab/tree/main/ionos/traefik).

@@ -20,4 +20,4 @@ WireGuard carries traffic between peers. Traefik accepts web traffic on ports 80
 
 I compare the public Nextcloud link with the private Medion link over the VPN. If only the public route fails, I check the IONOS proxy logs and the hostname rule. If both fail, I check Medion before editing the gateway.
 
-[Follow a Nextcloud request](../../posts/1-homelab-networking/) · [Gateway configuration](https://github.com/lr101/homelab/tree/main/ionos/traefik)
+[Follow a Nextcloud request](../../homelab/routing/) · [Gateway configuration](https://github.com/lr101/homelab/tree/main/ionos/traefik)

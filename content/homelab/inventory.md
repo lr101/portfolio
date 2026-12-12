@@ -1,9 +1,10 @@
 ---
-title: Host inventory
-description: The private address book and the trade-offs behind each host.
+aliases: ["/projects/2-homelab/"]
+weight: 1
 topic: homelab
 series: Machines
-weight: 1
+title: Host inventory
+description: The private address book and the trade-offs behind each host.
 ---
 I split the lab by what can fail together. A long build on Dell shouldn’t interrupt Home Assistant. Losing a laptop shouldn’t take its backup with it.
 

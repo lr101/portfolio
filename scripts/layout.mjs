@@ -9,12 +9,13 @@ try {
   await page.route('**/*', route => {
     const url = new URL(route.request().url())
     if (url.origin !== 'https://lr-projects.de') return route.abort()
-    return route.fulfill({ path: 'public' + url.pathname })
+    return route.fulfill({ path: 'public' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '') })
   })
   const paths = readdirSync('public', { recursive: true }).filter(p => p.endsWith('index.html'))
   assert(paths.includes('insights/index.html'))
   for (const path of paths) {
     await page.goto('https://lr-projects.de/' + path)
+    await page.locator("main").waitFor() // Hugo aliases redirect before rendering content.
     await page.evaluate(async () => {
       document.querySelectorAll('details').forEach(el => { el.open = true })
       await document.fonts.ready

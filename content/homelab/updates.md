@@ -1,8 +1,10 @@
 ---
+aliases: ["/posts/updates/"]
+weight: 3
+topic: homelab
+series: Operate
 title: System updates
 description: A four-day waiting period for ordinary Debian and Fedora packages.
-topic: more
-weight: 3
 ---
 A routine update and a security fix have different costs if I wait. The lab’s update script treats them separately.
 

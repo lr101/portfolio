@@ -1,5 +1,4 @@
 ---
-topic: more
 title: Hiring Scraper
 description: A searchable index of jobs from company career pages.
 featured: true

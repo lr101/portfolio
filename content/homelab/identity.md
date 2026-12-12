@@ -1,8 +1,10 @@
 ---
+aliases: ["/posts/identity/"]
+weight: 5
+topic: homelab
+series: Build
 title: Sign-in and certificates
 description: Pocket ID for Nextcloud and certificate renewal on Synology.
-topic: more
-weight: 1
 ---
 When I open Nextcloud, my browser needs to establish which server it reached. Nextcloud then needs to establish who I am. Separate parts of the lab answer those questions.
 

@@ -1,4 +1,4 @@
 ---
-topic: more
 title: Projects
+aliases: ["/posts/", "/more/"]
 ---
