@@ -18,28 +18,40 @@ names = {
     "gpt-6.2-sol": "GPT-6.2 Sol",
     "gpt-6.1-sol": "GPT-6.1 Sol",
     "claude-sonnet-5-5": "Sonnet 5.5",
+
+    "antigravity-unknown": "Unidentified",
+    "claude-haiku-5-5": "Haiku 5.5",
+    "gpt-5.6-sol": "GPT-5.6 Sol",
+    "gpt-5.6-terra": "GPT-5.6 Terra",
+    "gpt-6-luna": "GPT-6 Luna",
+    "gpt-6.1-terra": "GPT-6.1 Terra",
+    "gpt-6.3-astra": "GPT-6.3 Astra",
 }
-models = [*names.values(), "Other"]
+volumes = Counter()
 weeks = {}
 monday = start - timedelta(days=start.weekday())
 while monday <= end:
-    weeks[monday] = {"input": Counter(), "output": Counter()}
+    weeks[monday] = Counter()
     monday += timedelta(days=7)
 for bucket in summary["buckets"]:
     day = date.fromisoformat(bucket["day"])
     if not start <= day <= end:
         raise ValueError("Unexpected date")
     week = weeks[day - timedelta(days=day.weekday())]
-    model = names.get(bucket["model"].removesuffix("-high").removesuffix("-low"), "Other")
+    key = bucket["model"].removesuffix("-high").removesuffix("-low")
+    model = names[key]  # Review new labels before publishing them.
     totals = bucket["totals"]
-    week["input"][model] += totals["uncachedInputTokens"] + totals["cachedInputTokens"] + totals["cacheCreationTokens"]
-    week["output"][model] += totals["outputTokens"]
+    tokens = sum(totals[k] for k in (
+        "uncachedInputTokens", "cachedInputTokens", "cacheCreationTokens", "outputTokens"
+    ))
+    week[model] += tokens
+    volumes[model] += tokens
 
+models = [name for name, _ in volumes.most_common()]
 data = {"models": models, "until": str(end), "weeks": []}
 for monday, counts in weeks.items():
     first, last = max(monday, start), min(monday + timedelta(days=6), end)
     row = {"label": f"{first:%d %b} – {last:%d %b}", "partial": first > monday or last >= end}
-    for metric, values in counts.items():
-        row[metric] = [values[model] for model in models]
+    row["tokens"] = [counts[m] for m in models]
     data["weeks"].append(row)
 Path(__file__).resolve().parents[1].joinpath("data/usage.json").write_text(json.dumps(data, indent=2) + "\n")
