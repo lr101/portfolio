@@ -1,8 +1,13 @@
 ---
-title: Portfolio Dev-Environment
+topic: more
+title: The old Hugo setup
+description: Archived development notes for the Hextra theme.
+weight: 4
 date: '2025-12-13T13:04:22+01:00'
 draft: false
 ---
+
+This is an archive of my previous portfolio setup. [The current site](https://github.com/lr101/portfolio) uses custom Hugo templates.
 
 ## References
 

@@ -1,0 +1,4 @@
+{{ define "main" }}
+<article>{{ with site.GetPage (.Params.topic | default .Section) }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+<h1>{{ .Title }}</h1>{{ .Content }}</article>
+{{ end }}

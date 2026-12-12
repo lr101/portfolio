@@ -1,10 +1,13 @@
 ---
-title: Crowdsec
+topic: cybersecurity
+title: CrowdSec and Traefik
+description: Connect proxy logs to CrowdSec in Docker.
+featured: true
+weight: 2
 date: '2025-12-13T13:05:22+01:00'
 draft: false
 ---
 
-# CrowdSec with Traefik in Docker
 
 This guide explains how to set up CrowdSec with Traefik in Docker for real-time protection and virtual patching.
 
@@ -114,7 +117,7 @@ http:
 
 Set `CROWDSEC_BOUNCER_API_KEY` in your `.env` file for secure communication.
 
-## 5. Start Everything
+## 6. Start Everything
 
 Start docker compose:
 

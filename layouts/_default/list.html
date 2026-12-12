@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ if eq .Section "about" }}
+<article><h1>{{ .Title }}</h1>{{ .Content }}</article>
+{{ else }}
+<section class="listing">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ if eq .Section "photography" }}
+    {{ range site.Data.scenes }}
+      <h2>{{ .title }}</h2>
+      <div class="pair">
+        {{ $scene := . }}
+        {{ range slice (dict "file" .photo "label" "Photograph") (dict "file" .art "label" "Illustration") }}
+          {{ $img := resources.Get .file }}
+          <a href="{{ $img.RelPermalink }}"><img src="{{ $img.RelPermalink }}" alt="{{ $scene.alt }}"> {{ .label }} ↗</a>
+        {{ end }}
+      </div>
+    {{ end }}
+  {{ else if eq .Section "more" }}
+    {{ range slice "projects" "posts" }}{{ with site.GetPage . }}
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></h2>
+      {{ partial "rows.html" .RegularPages }}
+    {{ end }}{{ end }}
+  {{ else if in (slice "homelab" "cybersecurity") .Section }}
+    {{ partial "rows.html" (where site.RegularPages "Params.topic" .Section).ByWeight }}
+    {{ if eq .Section "homelab" }}
+      <p><a class="source" href="https://github.com/lr101/homelab#applications">View the current service inventory ↗</a></p>
+    {{ end }}
+  {{ else }}
+    {{ partial "rows.html" .RegularPages }}
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}

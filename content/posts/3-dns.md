@@ -1,5 +1,9 @@
 ---
-title: Docker DNS Setup
+topic: homelab
+title: Docker DNS
+description: Using a containerised Pi-hole as a local resolver.
+featured: true
+weight: 3
 date: '2025-12-13T13:05:22+01:00'
 draft: false
 ---

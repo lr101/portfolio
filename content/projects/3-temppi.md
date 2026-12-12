@@ -1,8 +1,14 @@
 ---
-draft: false
+topic: more
 title: Temppi
+description: Temperature readings from my first Raspberry Pi project.
+featured: true
+weight: 4
 ---
+My dad called my first Raspberry Pi “Temppi”, short for Temperature Raspberry Pi. I was about twelve. The name stuck.
 
-See on [GitHub](https://github.com/lr101/TempServer)
+The server answers two different questions. What kind of sensor is this, and what did it measure over the last week? PostgreSQL stores the sensor names, types and categories. InfluxDB stores the stream of readings over time.
 
-PS: Temppi stands for *Temperature Rasperry Pi* - this was how my father named the first rasperry I got when I was like 12 years old
+A small HTML, CSS and JavaScript frontend displays those readings. The server now runs on the ThinkPad alongside Home Assistant.
+
+[Explore TempServer on GitHub](https://github.com/lr101/TempServer)
