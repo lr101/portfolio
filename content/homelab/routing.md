@@ -1,5 +1,5 @@
 ---
-aliases: ["/homelab/routing/"]
+aliases: ["/posts/1-homelab-networking/"]
 weight: 2
 topic: homelab
 series: Build
