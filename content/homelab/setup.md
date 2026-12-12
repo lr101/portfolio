@@ -1,5 +1,5 @@
 ---
-title: Bringing up the first Compose stack
+title: Docker Compose
 description: Run Glance on a new Linux host, test it locally and connect it to Traefik.
 topic: homelab
 series: Build

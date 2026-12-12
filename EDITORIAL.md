@@ -2,6 +2,8 @@
 
 ## Give each post a purpose
 
+Use short topic names for titles, such as “WireGuard”, “Docker Compose” or “Medion”. Put the story or question in the summary.
+
 Start with something I tried, a decision I made or a failure I can document. Explain the effect on someone using the service. Put background after the first useful answer. Use first person for experience and direct instructions for repeatable steps. Keep one action per step. Explain unfamiliar terms where they first matter.
 
 - **Build posts** identify the host, prerequisites and working directory. Show a small working example, the expected result and the first check if it fails.

@@ -1,5 +1,5 @@
 ---
-title: A separate desktop for development
+title: Dell OptiPlex 5090
 description: Why T3 Code and browser previews run on a Dell OptiPlex 5090.
 topic: homelab
 series: Machines

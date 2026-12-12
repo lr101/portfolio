@@ -1,6 +1,6 @@
 ---
 topic: more
-title: The old Hugo setup
+title: Hugo and Hextra
 description: Archived development notes for the Hextra theme.
 weight: 4
 date: '2025-12-13T13:04:22+01:00'

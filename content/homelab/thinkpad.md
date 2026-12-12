@@ -1,5 +1,5 @@
 ---
-title: The ThinkPad that runs the house
+title: ThinkPad
 description: Why Home Assistant, the temperature service and Glance share a laptop.
 topic: homelab
 series: Machines

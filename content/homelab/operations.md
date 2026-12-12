@@ -1,5 +1,5 @@
 ---
-title: What I check when an app goes offline
+title: Troubleshooting
 description: Trace a failed request, diagnose DNS after a reboot and roll back a bad image.
 topic: homelab
 series: Operate

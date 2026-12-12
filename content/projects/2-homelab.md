@@ -1,5 +1,5 @@
 ---
-title: Five machines, five jobs
+title: Host inventory
 description: The private address book and the trade-offs behind each host.
 topic: homelab
 series: Machines

@@ -1,5 +1,5 @@
 ---
-title: Keeping a second copy on Synology
+title: Synology NAS
 description: How the laptops send snapshots to a separate storage device.
 topic: homelab
 series: Machines

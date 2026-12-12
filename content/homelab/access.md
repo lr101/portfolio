@@ -1,5 +1,5 @@
 ---
-title: Connecting a device to the lab
+title: WireGuard
 description: Set up a WireGuard peer and check the tunnel, DNS and sign-in separately.
 topic: homelab
 series: Build

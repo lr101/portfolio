@@ -1,7 +1,7 @@
 ---
 topic: homelab
 series: Build
-title: From my phone to a file in the basement
+title: Network routing
 description: Follow a file request from the internet to Medion.
 featured: true
 weight: 2

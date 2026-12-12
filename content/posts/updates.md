@@ -1,5 +1,5 @@
 ---
-title: When to install updates
+title: System updates
 description: A four-day waiting period for ordinary Debian and Fedora packages.
 topic: more
 weight: 3

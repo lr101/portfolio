@@ -1,5 +1,5 @@
 ---
-title: One public address for a basement full of apps
+title: IONOS VPS
 description: How IONOS connects the private network and routes HTTPS requests.
 topic: homelab
 series: Machines

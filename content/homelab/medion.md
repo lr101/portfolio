@@ -1,5 +1,5 @@
 ---
-title: How a job search took Medion offline
+title: Medion
 description: Eight cores, 16 GB of RAM and a lesson in setting limits across containers.
 topic: homelab
 series: Machines

@@ -1,5 +1,5 @@
 ---
-title: A backup is only useful if I can restore it
+title: Backups and recovery
 description: Configure Autorestic, follow the Nextcloud backup and restore Glance to a scratch directory.
 topic: homelab
 series: Operate
