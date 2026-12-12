@@ -17,3 +17,5 @@ Add web-ready, metadata-free photo and illustration files under `assets/scenes/`
 Edit the short Markdown pages in `content/homelab/` and `content/projects/2-homelab.md`. The machines page keeps its original URL.
 
 To update the public snapshot, open the desired date range in T3 Code in Berlin time. Run `python3 scripts/usage.py` locally and inspect `git diff data/usage.json`. The exporter reads the most recently viewed summary. It publishes only model labels, dates and weekly counts. Never commit the cache itself. The build uses the checked-in JSON. No account access is needed in CI.
+
+The calendar chart covers the year of the latest snapshot. Before the selected T3 range the exporter reads local Codex usage events only. Use the widest available T3 range to include all providers. Check coverage dates before publishing. New models require a reviewed name in the exporter and a color in the usage template.

@@ -124,12 +124,6 @@ article img{max-width:530px;margin:auto}
 .chart{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size:16px}
 .chart h2{margin:0;font-size:30px}
 .chart p{color:var(--soft);margin:8px 0 16px}
-.plot-scroll{overflow-x:auto;padding:36px 0 54px}
-.plot{display:flex;height:300px;border-bottom:1px solid var(--ink);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 25%)}
-.column{position:relative;display:flex;flex-direction:column;justify-content:end;align-items:center;flex:1 0 58px;font-size:clamp(12px,1.8vw,16px)}
-.column strong{flex:none;padding-bottom:8px;letter-spacing:0}
-.column span{width:62%;flex:none}
-.dates{position:absolute;top:calc(100% + 8px);text-align:center;line-height:1.35}
 .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 16px;list-style:none;padding:0;margin:16px 0 24px}
 .legend li{display:flex;align-items:center;gap:7px}
 .legend i{width:13px;height:13px;border-radius:3px;flex:none}
@@ -138,5 +132,16 @@ article img{max-width:530px;margin:auto}
 @media(max-width:620px){
  .plot{height:240px}
  .legend{grid-template-columns:1fr 1fr;font-size:14px}
- .dates{max-width:56px}
+}
+.annual{margin:36px 0 24px 44px;font-size:14px}
+.plot{position:relative;height:300px;border-bottom:1px solid var(--ink);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 25%)}
+.tick{position:absolute;right:101%;transform:translateY(50%)}
+.column{position:absolute;inset-block:0;display:flex;flex-direction:column;justify-content:end;align-items:center}
+.column span{width:85%;flex:none}
+.missing{height:100%;padding-bottom:32px;display:grid;place-items:center;color:var(--soft);background:repeating-linear-gradient(135deg,#405c5010 0 2px,transparent 2px 9px)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);text-align:center;padding-top:8px}
+@media(max-width:620px){
+ .annual{margin-left:34px;font-size:12px}
+ .plot{height:230px}
+ .months span{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center}
 }
