@@ -1,7 +1,7 @@
 {{ $pages := where site.RegularPages "Params.topic" "homelab" }}
 <div class="lab-index">
   <div>
-    {{ range slice "Build" "Operate" "Machines" }}
+    {{ range slice "Start" "Build" "Operate" "Machines" }}
       <h2>{{ . }}</h2>
       {{ range (where $pages "Params.series" .).ByWeight }}
         <a class="entry" href="{{ .RelPermalink }}">
@@ -12,6 +12,7 @@
     {{ end }}
   </div>
   <aside>{{ partial "route.html" . }}
-    <a class="source" href="https://github.com/lr101/homelab#applications">Service inventory on GitHub ↗</a>
+    <p><a class="source" href="https://github.com/lr101/homelab/tree/main/docs">Full guides on GitHub ↗</a></p>
+    <p><a class="source" href="https://github.com/lr101/homelab#applications">Service inventory on GitHub ↗</a></p>
   </aside>
 </div>

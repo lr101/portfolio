@@ -5,7 +5,7 @@ topic: homelab
 series: Machines
 weight: 4
 machine: Dell
-ip: 10.217.236.19
+ip: 10.217.236.22
 host: code.dell.lr-projects.de
 system: Dell OptiPlex 5090, Intel Core i3-10105 at 3.70 GHz, 4 cores, 16 GB RAM
 job: Development
