@@ -5,7 +5,7 @@ topic: homelab
 series: Machines
 weight: 6
 machine: Synology
-ip: 10.217.236.14
+ip: 10.217.236.18
 host: nas.lr-projects.de
 system: Network storage running Synology DSM with SFTP and SSH keys
 job: Backup storage

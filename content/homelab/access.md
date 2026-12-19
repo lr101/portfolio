@@ -35,3 +35,15 @@ curl -I https://home.thinkpad.lr-projects.de/
 A recent handshake confirms the peers exchanged traffic. The name should resolve to the ThinkPad at `10.217.236.3`. An HTTP response means the web route answered. A redirect to a sign-in page can be expected for protected services.
 
 If DNS fails after a reboot, [check the host and Docker separately](../operations/).
+
+## Lesson learned: Keep MTU low on fiber
+
+When the tunnel connected and pings succeeded, HTTPS pages and SSH sessions still hung as soon as larger packets crossed the link. Our house’s optic fiber connection adds encapsulation overhead before traffic reaches the internet, and WireGuard adds its own UDP and encryption headers on top. Packets that exceed the real path MTU get dropped silently.
+
+The helper script defaults to `MTU = 1400`. If a fiber or mobile link still stalls, lower `MTU` on both peers (for example `1360` or `1280`) and verify with an unfragmented ping from Linux:
+
+```sh
+ping -c 3 -M do -s 1352 10.217.236.1
+```
+
+Lower `-s` in steps of 20 until pings succeed, then set `MTU` to `(working -s value) + 28`.
